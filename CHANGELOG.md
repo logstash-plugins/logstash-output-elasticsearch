@@ -1,3 +1,6 @@
+## 12.1.7
+  - Fix the default of `script_type` to a single value instead of an array, avoiding a race when several pipelines start concurrently [#1286](https://github.com/logstash-plugins/logstash-output-elasticsearch/issues/1286)
+
 ## 12.1.6
   - Fix serverless compatibility: nil params in pool requests and unsupported template settings [#1276](https://github.com/logstash-plugins/logstash-output-elasticsearch/pull/1276)
 

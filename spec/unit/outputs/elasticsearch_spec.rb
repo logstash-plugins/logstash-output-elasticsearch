@@ -1161,6 +1161,33 @@ describe LogStash::Outputs::ElasticSearch do
     end
   end
 
+  describe "script_type default" do
+    let(:event) { LogStash::Event.new("message" => "blah") }
+
+    it "is a scalar String rather than a shared Array" do
+      default = described_class.get_config.fetch("script_type").fetch(:default)
+      expect(default).to be_a(String)
+      expect(default).to eq("inline")
+    end
+
+    it "is resolved to the String \"inline\" on the plugin instance" do
+      expect(subject.script_type).to eq("inline")
+    end
+
+    context "with a scripted update and default settings" do
+      let(:options) { { "action" => "update", "document_id" => "1", "script" => "ctx._source.counter = params.event.counter" } }
+
+      it "builds an inline script request" do
+        _, params, _ = subject.send(:event_action_tuple, event)
+        args, source = subject.client.send(:update_action_builder, params.dup, event.to_hash)
+        expect(source['script']['inline']).to eq("ctx._source.counter = params.event.counter")
+        expect(source['script']).to_not include('id', 'file')
+        expect(source['script']['lang']).to eq("painless")
+        expect(source['script']['params']).to eq("event" => event.to_hash)
+      end
+    end
+  end
+
   describe "sleep interval calculation" do
     let(:retry_max_interval) { 64 }
     let(:options) { { "retry_max_interval" => retry_max_interval } }
