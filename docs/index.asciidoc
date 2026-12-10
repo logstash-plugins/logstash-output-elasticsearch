@@ -1034,7 +1034,7 @@ this parameter to `""` (empty string).
 ===== `script_type`
 
   * Value can be any of: `inline`, `indexed`, `file`
-  * Default value is `["inline"]`
+  * Default value is `"inline"`
 
 Define the type of script referenced by "script" variable
  inline : "script" contains inline script

@@ -207,7 +207,7 @@ class LogStash::Outputs::ElasticSearch < LogStash::Outputs::Base
   #  inline : "script" contains inline script
   #  indexed : "script" contains the name of script directly indexed in elasticsearch
   #  file    : "script" contains the name of script stored in elasticseach's config directory
-  config :script_type, :validate => ["inline", 'indexed', "file"], :default => ["inline"]
+  config :script_type, :validate => ["inline", 'indexed', "file"], :default => "inline"
 
   # Set the language of the used script. If not set, this defaults to painless in ES 5.0
   config :script_lang, :validate => :string, :default => "painless"
